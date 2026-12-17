@@ -1,20 +1,13 @@
-# The WiFi QR
-wifiqr.tech.knet.ca {
-    reverse_proxy wifiqr:80
-}
-
-# The password generator
-pwgen.tech.knet.ca {
-    reverse_proxy pwgen:5069
-}
-
-# The subnet calculator
-visualsubnetcalc.tech.knet.ca {
-    reverse_proxy visualsubnetcalc:8080
+{
+    servers {
+        # Replace with your reverse proxy's IP or CIDR subnet (e.g., private_ranges, 172.16.0.0/12, or a specific IP)
+        trusted_proxies static 172.28.130.36
+    }
+    auto_https off
 }
 
 # The simple IP address displayer
-myip.knet.ca {
+:8081 {
     templates
     header Content-Type text/html
     respond <<HTML
@@ -26,14 +19,19 @@ myip.knet.ca {
               body {
                 width: 35em;
                 margin: 0 auto;
-                font-family: Georgia, Times New Roman, serif;
+                font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
                 text-align: center;
               }
+              h2 {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                font-size: 2rem;
+                letter-spacing: 0.03em;
+              }           
             </style>
           </head>
           <body>
         <h1>My IP Address</h1>
-        <h2>{{.RemoteIP}}</h2>
+        <h2>{{.ClientIP}}</h2>
         <hr />
             <div class="foot">
               <small>Time: {{now | date "Monday January 2, 2006 15:04:05 MST"}}<br />Server: {{.Host}}</small>
@@ -44,7 +42,7 @@ myip.knet.ca {
 }
 
 # The Directory + Starlink feeds
-tech.knet.ca {
+:8080 {
 
     # Feeds: plain text, no templating. Served from the read-only mount.
     handle_path /feeds/* {
@@ -73,7 +71,7 @@ tech.knet.ca {
                   body {
                     width: 35em;
                     margin: 0 auto;
-                    font-family: Georgia, Times New Roman, serif;
+                    font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
                     text-align: left;
                   }
                   h1, .foot {
