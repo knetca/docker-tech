@@ -41,23 +41,8 @@
         HTML 200
 }
 
-# The Directory + Starlink feeds
+# The Directory
 :8080 {
-
-    # Feeds: plain text, no templating. Served from the read-only mount.
-    handle_path /feeds/* {
-        root * /srv/feeds
-
-        # Optional: restrict to the FortiGate's fetch source IP(s).
-        # Uncomment after confirming the real source address in the access log.
-        # @notfg not remote_ip <fg-wan-1> <fg-wan-2>
-        # respond @notfg 403
-
-        header Content-Type text/plain
-        header Cache-Control "no-cache"
-        file_server
-    }
-
     # Everything else: the directory page
     handle {
         templates
